@@ -1,0 +1,11 @@
+RewriteEngine On
+RewriteBase /users/a220155/enhancement/
+
+# Block direct access to internal PHP files
+RewriteRule ^(views|models|controllers|core)(/|$) - [F,L,NC]
+
+# Route non-existing files and directories
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
