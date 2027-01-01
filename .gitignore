@@ -1,0 +1,10 @@
+# Credentials
+**/config.php
+**/database.php
+**/.env
+
+# SFTP and VS Code settings
+**/.vscode/
+
+# Database backups
+*.sql
