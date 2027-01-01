@@ -36,14 +36,15 @@ ob_start();
             <div class="row g-3">
                 <div class="col-md-3">
                     <label for="staff_num" class="form-label">Staff ID <span class="text-danger"
-                            aria-hidden="true">*</span></label>
+                        aria-hidden="true">*</span></label>
                     <input name="staff_num" id="staff_num" type="text" class="form-control" placeholder="Enter Staff ID"
-                        value="<?= isset($astaff) ? htmlspecialchars($astaff['fld_staff_num']) : '' ?>" <?= isset($astaff) ? 'readonly' : '' ?> required>
+                        value="<?= isset($astaff) ? htmlspecialchars($astaff['fld_staff_num']) : '' ?>"
+                        <?= isset($astaff) ? 'readonly' : '' ?> required>
                     <div class="invalid-feedback">Please enter the staff ID.</div>
                 </div>
                 <div class="col-md-3">
                     <label for="name" class="form-label">Name <span class="text-danger"
-                            aria-hidden="true">*</span></label>
+                        aria-hidden="true">*</span></label>
                     <input name="staff_name" id="staff_name" type="text" class="form-control"
                         placeholder="Enter Staff Name"
                         value="<?= isset($astaff) ? htmlspecialchars($astaff['fld_staff_name']) : '' ?>" required>
@@ -51,7 +52,7 @@ ob_start();
                 </div>
                 <div class="col-md-3">
                     <label for="phone" class="form-label">Phone <span class="text-danger"
-                            aria-hidden="true">*</span></label>
+                        aria-hidden="true">*</span></label>
                     <input name="staff_phone" id="staff_phone" type="text" class="form-control"
                         placeholder="Enter Phone Number"
                         value="<?= isset($astaff) ? htmlspecialchars($astaff['fld_staff_phone']) : '' ?>" required>
@@ -60,7 +61,7 @@ ob_start();
 
                 <div class="col-md-3">
                     <label for="email" class="form-label">Email <span class="text-danger"
-                            aria-hidden="true">*</span></label>
+                        aria-hidden="true">*</span></label>
                     <input name="staff_email" id="staff_email" type="email" class="form-control"
                         placeholder="Enter Email Address"
                         value="<?= isset($astaff) ? htmlspecialchars($astaff['fld_staff_email']) : '' ?>" required>
@@ -75,9 +76,10 @@ ob_start();
                         <?php endif; ?>
                     </label>
 
-                    <input name="staff_password" id="staff_password" type="password" class="form-control" placeholder="<?= isset($astaff)
-                        ? 'Leave blank to keep current password'
-                        : 'Enter Password' ?>" <?= !isset($astaff) ? 'required' : '' ?>>
+                    <input name="staff_password" id="staff_password" type="password" class="form-control"
+                        placeholder="<?= isset($astaff)
+                            ? 'Leave blank to keep current password'
+                            : 'Enter Password' ?>" <?= !isset($astaff) ? 'required' : '' ?>>
 
                     <div class="invalid-feedback">
                         Please enter a password.
@@ -98,7 +100,7 @@ ob_start();
 
                         <?php foreach (['Admin', 'Normal Staff'] as $role): ?>
                             <option value="<?= $role ?>" <?= ($role === $currentRole) ? 'selected' : '' ?>>
-                                <?= $role ?>
+                            <?= $role ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -142,7 +144,7 @@ ob_start();
         <hr>
 
         <div class="table-responsive">
-            <table class="table table-striped table-hover">
+            <table id="staffTable" class="table table-striped table-hover" style="width:100%">
                 <thead class="table-dark">
                     <tr>
                         <th>Staff ID</th>
@@ -161,19 +163,17 @@ ob_start();
                                 <td><?= htmlspecialchars($staff['fld_staff_phone']) ?></td>
                                 <td><?= htmlspecialchars($staff['fld_staff_email']) ?></td>
                                 <td>
-                                    <a href="<?= BASE_URL ?>staffcontroller/edit/<?= htmlspecialchars($staff['fld_staff_num']) ?>"
+                                    <a
+                                        href="<?= BASE_URL ?>staffcontroller/edit/<?= htmlspecialchars($staff['fld_staff_num']) ?>"
                                         class="btn btn-sm btn-warning me-1"><i class="bi bi-pencil"></i></a>
-                                    <a href="<?= BASE_URL ?>staffcontroller/delete/<?= htmlspecialchars($staff['fld_staff_num']) ?>"
+                                    <a
+                                        href="<?= BASE_URL ?>staffcontroller/delete/<?= htmlspecialchars($staff['fld_staff_num']) ?>"
                                         class="btn btn-sm btn-danger"
                                         onclick="return confirm('Are you sure you want to delete this staff member?');"><i
                                             class="bi bi-trash"></i></a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
-                    <?php else: ?>
-                        <tr>
-                            <td colspan="5" class="text-center">No staff members found</td>
-                        </tr>
                     <?php endif; ?>
                 </tbody>
             </table>
@@ -187,7 +187,7 @@ ob_start();
                     <div class="d-flex">
                         <div class="toast-body">
                             <i class="bi bi-check-circle-fill me-2"></i>
-                            <?= htmlspecialchars($flash['message']) ?>
+            <?= htmlspecialchars($flash['message']) ?>
                         </div>
                         <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
                             aria-label="Close"></button>

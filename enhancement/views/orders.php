@@ -32,7 +32,7 @@ ob_start();
             <div class="row g-3">
                 <div class="col-md-3">
                     <label for="date" class="form-label">Order Date <span class="text-danger"
-                            aria-hidden="true">*</span></label>
+                        aria-hidden="true">*</span></label>
                     <input name="order_date" id="order_date" type="date" class="form-control"
                         placeholder="Enter Order Date"
                         value="<?= isset($aorder['fld_order_date']) ? htmlspecialchars($aorder['fld_order_date']) : '' ?>"
@@ -44,12 +44,13 @@ ob_start();
 
                 <div class="col-md-3">
                     <label for="staff" class="form-label">Staff <span class="text-danger"
-                            aria-hidden="true">*</span></label>
+                        aria-hidden="true">*</span></label>
                     <select name="staff_num" id="staff_num" class="form-control" required>
                         <option value="">Select Staff</option>
                         <?php foreach ($staffs ?? [] as $staff): ?>
-                            <option value="<?= htmlspecialchars($staff['fld_staff_num']) ?>" <?= (($aorder['fld_staff_num'] ?? '') == $staff['fld_staff_num']) ? 'selected' : '' ?>>
-                                <?= htmlspecialchars($staff['fld_staff_num'] . ' - ' . $staff['fld_staff_name']) ?></option>
+                            <option value="<?= htmlspecialchars($staff['fld_staff_num']) ?>"
+                            <?= (($aorder['fld_staff_num'] ?? '') == $staff['fld_staff_num']) ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($staff['fld_staff_num'] . ' - ' . $staff['fld_staff_name']) ?></option>
                         <?php endforeach; ?>
                     </select>
                     <div class="invalid-feedback">
@@ -59,13 +60,13 @@ ob_start();
 
                 <div class="col-md-3">
                     <label for="customer" class="form-label">Customer <span class="text-danger"
-                            aria-hidden="true">*</span></label>
+                        aria-hidden="true">*</span></label>
                     <select name="customer_num" id="customer_num" class="form-control" required>
                         <option value="">Select Customer</option>
                         <?php foreach ($customers ?? [] as $customer): ?>
                             <option value="<?= htmlspecialchars($customer['fld_customer_num']) ?>"
-                                <?= (($aorder['fld_customer_num'] ?? '') == $customer['fld_customer_num']) ? 'selected' : '' ?>>
-                                <?= htmlspecialchars($customer['fld_customer_num'] . ' - ' . $customer['fld_customer_name']) ?>
+                            <?= (($aorder['fld_customer_num'] ?? '') == $customer['fld_customer_num']) ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($customer['fld_customer_num'] . ' - ' . $customer['fld_customer_name']) ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -78,7 +79,7 @@ ob_start();
             <hr class="mt-4 mb-3">
 
             <button type="submit" name="<?= isset($aorder) ? 'update' : 'create' ?>" class="btn btn-primary"><i
-                    class="bi bi-save me-1"></i><?= isset($aorder) ? 'Update' : 'Create Order' ?></button>
+                class="bi bi-save me-1"></i><?= isset($aorder) ? 'Update' : 'Create Order' ?></button>
             <button type="reset" class="btn btn-secondary">
                 <i class="bi bi-arrow-counterclockwise me-1"></i>Clear
             </button>
@@ -108,14 +109,14 @@ ob_start();
         <hr>
 
         <div class="table-responsive">
-            <table class="table table-striped table-hover">
+            <table id="orderTable" class="table table-striped table-hover" style="width:100%">
                 <thead class="table-dark">
                     <tr>
-                        <th>Order No.</th>
-                        <th>Date</th>
-                        <th>Staff</th>
-                        <th>Customer</th>
-                        <th>Actions</th>
+                        <th style="width:15%">Order No.</th>
+                        <th style="width:15%">Date</th>
+                        <th style="width:25%">Staff</th>
+                        <th style="width:25%">Customer</th>
+                        <th style="width:20%">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -127,24 +128,24 @@ ob_start();
                                 <td><?= htmlspecialchars($order['fld_staff_name']) ?></td>
                                 <td><?= htmlspecialchars($order['fld_customer_name']) ?></td>
                                 <td>
-                                    <a href="<?= BASE_URL ?>orderdetailcontroller/index/<?= htmlspecialchars($order['fld_order_num']) ?>"
+                                    <a
+                                        href="<?= BASE_URL ?>orderdetailcontroller/index/<?= htmlspecialchars($order['fld_order_num']) ?>"
                                         class="btn btn-sm btn-info text-white" title="Order details"><i
                                             class="bi bi-list"></i></a>
-                                    <a href="<?= BASE_URL ?>ordercontroller/invoice/<?= htmlspecialchars($order['fld_order_num']) ?>"
+                                    <a
+                                        href="<?= BASE_URL ?>ordercontroller/invoice/<?= htmlspecialchars($order['fld_order_num']) ?>"
                                         class="btn btn-sm btn-success" title="View invoice"><i class="bi bi-receipt"></i></a>
-                                    <a href="<?= BASE_URL ?>ordercontroller/edit/<?= htmlspecialchars($order['fld_order_num']) ?>"
+                                    <a
+                                        href="<?= BASE_URL ?>ordercontroller/edit/<?= htmlspecialchars($order['fld_order_num']) ?>"
                                         class="btn btn-sm btn-warning" title="Edit order"><i class="bi bi-pencil"></i></a>
-                                    <a href="<?= BASE_URL ?>ordercontroller/delete/<?= htmlspecialchars($order['fld_order_num']) ?>"
+                                    <a
+                                        href="<?= BASE_URL ?>ordercontroller/delete/<?= htmlspecialchars($order['fld_order_num']) ?>"
                                         class="btn btn-sm btn-danger" title="Delete order"
                                         onclick="return confirm('Are you sure to delete this order?');"><i
                                             class="bi bi-trash"></i></a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
-                    <?php else: ?>
-                        <tr>
-                            <td colspan="5" class="text-center">No orders found</td>
-                        </tr>
                     <?php endif; ?>
                 </tbody>
             </table>
@@ -158,7 +159,7 @@ ob_start();
                     <div class="d-flex">
                         <div class="toast-body">
                             <i class="bi bi-check-circle-fill me-2"></i>
-                            <?= htmlspecialchars($flash['message']) ?>
+            <?= htmlspecialchars($flash['message']) ?>
                         </div>
                         <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
                             aria-label="Close"></button>

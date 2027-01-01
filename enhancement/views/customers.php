@@ -27,20 +27,30 @@ ob_start();
 
         <hr>
 
-        <form action="<?= BASE_URL ?>customercontroller/<?= isset($acustomer) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
+        <form action="<?= BASE_URL ?>customercontroller/<?= isset($acustomer) ? 'update' : 'save' ?>" method="post"
+            class="needs-validation" novalidate>
             <div class="row g-3">
                 <div class="col-md-3">
-                    <label for="cid" class="form-label">Customer ID <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="customer_num" id="customer_num" type="text" class="form-control" placeholder="Enter Customer ID" value="<?= isset($acustomer) ? htmlspecialchars($acustomer['fld_customer_num']) : '' ?>" required>
+                    <label for="cid" class="form-label">Customer ID <span class="text-danger"
+                        aria-hidden="true">*</span></label>
+                    <input name="customer_num" id="customer_num" type="text" class="form-control"
+                        placeholder="Enter Customer ID"
+                        value="<?= isset($acustomer) ? htmlspecialchars($acustomer['fld_customer_num']) : '' ?>"
+                        required>
                     <div class="invalid-feedback">Please enter the customer ID.</div>
                 </div>
                 <div class="col-md-3">
-                    <label for="name" class="form-label">Name <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="customer_name" id="customer_name" type="text" class="form-control" placeholder="Enter Customer Name" value="<?= isset($acustomer) ? htmlspecialchars($acustomer['fld_customer_name']) : '' ?>" required>
+                    <label for="name" class="form-label">Name <span class="text-danger"
+                        aria-hidden="true">*</span></label>
+                    <input name="customer_name" id="customer_name" type="text" class="form-control"
+                        placeholder="Enter Customer Name"
+                        value="<?= isset($acustomer) ? htmlspecialchars($acustomer['fld_customer_name']) : '' ?>"
+                        required>
                     <div class="invalid-feedback">Please enter the customer name.</div>
                 </div>
                 <div class="col-md-3">
-                    <label for="gender" class="form-label">Gender <span class="text-danger" aria-hidden="true">*</span></label>
+                    <label for="gender" class="form-label">Gender <span class="text-danger"
+                        aria-hidden="true">*</span></label>
                     <?php
                     $genders = ['Male', 'Female'];
                     $currentGender = $acustomer['fld_customer_gender'] ?? '';
@@ -55,14 +65,22 @@ ob_start();
                 </div>
 
                 <div class="col-md-3">
-                    <label for="phone" class="form-label">Phone Number <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="customer_phone" id="customer_phone" type="text" class="form-control" placeholder="Enter Customer Phone Number" value="<?= isset($acustomer['fld_customer_phone']) ? htmlspecialchars($acustomer['fld_customer_phone']) : '' ?>" required>
+                    <label for="phone" class="form-label">Phone Number <span class="text-danger"
+                        aria-hidden="true">*</span></label>
+                    <input name="customer_phone" id="customer_phone" type="text" class="form-control"
+                        placeholder="Enter Customer Phone Number"
+                        value="<?= isset($acustomer['fld_customer_phone']) ? htmlspecialchars($acustomer['fld_customer_phone']) : '' ?>"
+                        required>
                     <div class="invalid-feedback">Please enter phone number.</div>
                 </div>
 
                 <div class="col-md-3">
-                    <label for="register_date" class="form-label">Register Date <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="customer_register_date" id="register_date" type="date" class="form-control" placeholder="Enter Register Date" value="<?= isset($acustomer['fld_customer_register_date']) ? htmlspecialchars($acustomer['fld_customer_register_date']) : '' ?>" required>
+                    <label for="register_date" class="form-label">Register Date <span class="text-danger"
+                        aria-hidden="true">*</span></label>
+                    <input name="customer_register_date" id="register_date" type="date" class="form-control"
+                        placeholder="Enter Register Date"
+                        value="<?= isset($acustomer['fld_customer_register_date']) ? htmlspecialchars($acustomer['fld_customer_register_date']) : '' ?>"
+                        required>
                     <div class="invalid-feedback">Please select register date.</div>
                 </div>
 
@@ -101,7 +119,7 @@ ob_start();
         <hr>
 
         <div class="table-responsive">
-            <table class="table table-striped table-hover">
+            <table id="customerTable" class="table table-striped table-hover" style="width:100%">
                 <thead class="table-dark">
                     <tr>
                         <th>Customer ID</th>
@@ -122,18 +140,19 @@ ob_start();
                                 <td><?= htmlspecialchars($customer['fld_customer_phone']) ?></td>
                                 <td><?= htmlspecialchars($customer['fld_customer_register_date']) ?></td>
                                 <td>
-                                    <a href="<?= BASE_URL ?>/customercontroller/edit/<?= htmlspecialchars($customer['fld_customer_num']) ?>" class="btn btn-sm btn-warning">
+                                    <a
+                                        href="<?= BASE_URL ?>/customercontroller/edit/<?= htmlspecialchars($customer['fld_customer_num']) ?>"
+                                        class="btn btn-sm btn-warning">
                                         <i class="bi bi-pencil-square"></i>
                                     </a>
-                                    <a href="<?= BASE_URL ?>/customercontroller/delete/<?= htmlspecialchars($customer['fld_customer_num']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this customer?');">
+                                    <a
+                                        href="<?= BASE_URL ?>/customercontroller/delete/<?= htmlspecialchars($customer['fld_customer_num']) ?>"
+                                        class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Are you sure you want to delete this customer?');">
                                         <i class="bi bi-trash"></i> </a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
-                    <?php else: ?>
-                        <tr>
-                            <td colspan="5" class="text-center">No customers found</td>
-                        </tr>
                     <?php endif; ?>
                 </tbody>
             </table>
@@ -141,13 +160,16 @@ ob_start();
 
         <?php if (!empty($flash)): ?>
             <div class="toast-container position-fixed bottom-0 end-0 p-3">
-                <div id="productToast" class="toast align-items-center text-bg-<?= htmlspecialchars($flash['context']) ?> border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                <div id="productToast"
+                    class="toast align-items-center text-bg-<?= htmlspecialchars($flash['context']) ?> border-0"
+                    role="alert" aria-live="assertive" aria-atomic="true">
                     <div class="d-flex">
                         <div class="toast-body">
                             <i class="bi bi-check-circle-fill me-2"></i>
-                            <?= htmlspecialchars($flash['message']) ?>
+            <?= htmlspecialchars($flash['message']) ?>
                         </div>
-                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                            aria-label="Close"></button>
                     </div>
                 </div>
             </div>
