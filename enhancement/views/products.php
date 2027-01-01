@@ -1,6 +1,9 @@
 <?php
+$isAdmin = ($_SESSION['staff_role'] ?? '') === 'Admin';
 ob_start();
 ?>
+
+<?php if ($isAdmin): ?>
 
 <div class="card shadow border-0 border-start border-5 border-primary mb-4">
     <div class="card-body">
@@ -152,6 +155,7 @@ ob_start();
         </form>
     </div>
 </div>
+<?php endif; ?>
 
 <div class="card shadow-sm">
     <div class="card-body">
@@ -191,10 +195,12 @@ ob_start();
                                 <td>$<?php echo number_format((float) $product['fld_product_price'], 2); ?></td>
                                 <td><?php echo htmlspecialchars($product['fld_product_brand']); ?></td>
                                 <td>
+                                    <?php if ($isAdmin): ?>
                                     <a href="<?= BASE_URL; ?>productcontroller/edit/<?php echo htmlspecialchars($product['fld_product_num']); ?>"
                                         class="btn btn-sm btn-warning">
                                         <i class="bi bi-pencil"></i>
                                     </a>
+                                    <?php endif; ?>
                                     <a href="#" class="btn btn-sm btn-info text-white"
                                         data-bs-toggle="modal"
                                         data-bs-target="#imageModal"
@@ -202,11 +208,13 @@ ob_start();
                                         data-product="<?= htmlspecialchars($product['fld_product_num']) ?> - <?= htmlspecialchars($product['fld_product_name']) ?>">
                                         <i class="bi bi-image"></i>
                                     </a>
+                                    <?php if ($isAdmin): ?>
                                     <a href="<?= BASE_URL ?>productcontroller/delete/<?= $product['fld_product_num'] ?>"
                                         class="btn btn-sm btn-danger text-white"
                                         onclick="return confirm('Are you sure to delete?');">
                                         <i class="bi bi-trash"></i>
                                     </a>
+                                    <?php endif; ?>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -294,6 +302,7 @@ ob_start();
         </script>
     </div>
 </div>
+
 
 
 <?php

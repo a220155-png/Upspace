@@ -30,6 +30,63 @@ if (!isset($_SESSION['staff_num']) && !$isLoginPage) {
     exit;
 }
 
+// Role-Based Access Control (RBAC)
+if (isset($_SESSION['staff_num'])) {
+
+    $role = $_SESSION['staff_role'] ?? '';
+
+    $permissions = [
+
+        'Admin' => [
+            'productcontroller' => [
+                'index', 'save', 'edit', 'update', 'delete'
+            ],
+            'staffcontroller' => [
+                'index', 'save', 'edit', 'update', 'delete'
+            ],
+            'customercontroller' => [
+                'index', 'save', 'edit', 'update', 'delete'
+            ],
+            'ordercontroller' => [
+                'index', 'save', 'edit', 'update',
+                'delete', 'invoice'
+            ],
+            'orderdetailcontroller' => [
+                'index', 'save', 'edit', 'update', 'delete'
+            ],
+            'dashboardcontroller' => ['index'],
+            'authcontroller' => ['index', 'login', 'logout']
+        ],
+
+        'Normal Staff' => [
+            'productcontroller' => ['index'],
+            'ordercontroller' => [
+                'index', 'save', 'edit', 'update',
+                'delete', 'invoice'
+            ],
+            'orderdetailcontroller' => [
+                'index', 'save', 'edit', 'update', 'delete'
+            ],
+            'authcontroller' => ['index', 'login', 'logout']
+        ]
+    ];
+
+    if (!isset($permissions[$role]) ||
+        ($currentController !== '' &&
+         !in_array(
+             $currentMethod,
+             $permissions[$role][$currentController] ?? [],
+             true
+         ))) {
+
+        http_response_code(403);
+        $error = "You do not have permission to access this page or perform this operation.";
+
+        require 'views/accessdenied.php';
+        exit;
+    }
+}
+
 if (!empty($url[0])) {
     $controllerName = $url[0];
     if (isset($url[1])) {

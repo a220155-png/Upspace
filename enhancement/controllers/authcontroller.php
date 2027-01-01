@@ -145,7 +145,6 @@ class AuthController extends Controller
         curl_setopt($ch, CURLOPT_TIMEOUT, 10);
 
         $response = curl_exec($ch);
-        curl_close($ch);
 
         if ($response === false) {
             return false;

@@ -92,14 +92,15 @@ class OrderController extends Controller
     public function invoice($id)
     {
         $order = $this->orderModel->readById($id);
+
         if (!$order) {
             echo "Order not found.";
             exit();
         }
+
         $this->view("invoice", [
             "order" => $order,
-            "details" => $this->detailModel->readByOrder($id),
-            "products" => $this->productModel->readAll()
+            "orderDetails" => $this->detailModel->readByOrder($id)
         ]);
     }
 
