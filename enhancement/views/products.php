@@ -31,7 +31,7 @@ ob_start();
             <hr>
 
             <form action="<?= BASE_URL ?>productcontroller/<?= isset($aproduct) ? 'update' : 'save' ?>" method="post"
-                class="needs-validation" novalidate>
+                enctype="multipart/form-data" class="needs-validation" novalidate>
     <?php if (isset($aproduct)): ?>
         <input type="hidden" name="original_product_num"
             value="<?php echo htmlspecialchars($aproduct['fld_product_num']); ?>">
@@ -136,10 +136,19 @@ ob_start();
                         </div>
                     </div>
                     <div class="col-md-3">
-                        <label for="product_image" class="form-label">Image</label>
-                        <input name="product_image" id="product_image" type="text" class="form-control"
-                            placeholder="Enter image filename"
-                            value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_image']) : ''; ?>">
+                        <label for="product_image" class="form-label">
+                            Product Image
+                        </label>
+
+                        <input name="product_image" id="product_image" type="file" class="form-control"
+                            accept=".jpg,.jpeg,.png,.webp">
+
+                        <?php if (!empty($aproduct['fld_product_image'])): ?>
+                            <small class="text-muted">
+                                Current image:
+                                <?= htmlspecialchars($aproduct['fld_product_image']) ?>
+                            </small>
+                        <?php endif; ?>
                     </div>
                 </div>
 
@@ -180,11 +189,11 @@ ob_start();
             <table id="productTable" class="table table-striped table-hover" style="width:100%">
                 <thead class="table-dark">
                     <tr>
-                        <th style="width:12%">Product ID</th>
-                        <th style="width:54%">Name</th>
-                        <th style="width:12%">Price</th>
-                        <th style="width:12%">Brand</th>
-                        <th style="width:12%">Actions</th>
+                        <th style="width:12%" class="text-start">Product ID</th>
+                        <th style="width:52%" class="text-start">Name</th>
+                        <th style="width:12%" class="text-start">Price</th>
+                        <th style="width:12%" class="text-start">Brand</th>
+                        <th style="width:14%" class="text-start">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -192,30 +201,39 @@ ob_start();
                         <?php foreach ($products as $product): ?>
                             <tr>
                                 <td><?php echo htmlspecialchars($product['fld_product_num']); ?></td>
-                                <td><?php echo htmlspecialchars($product['fld_product_name']); ?></td>
-                                <td>$<?php echo number_format((float) $product['fld_product_price'], 2); ?></td>
-                                <td><?php echo htmlspecialchars($product['fld_product_brand']); ?></td>
                                 <td>
-                            <?php if ($isAdmin): ?>
-                                <a
-                                    href="<?= BASE_URL; ?>productcontroller/edit/<?php echo htmlspecialchars($product['fld_product_num']); ?>"
-                                    class="btn btn-sm btn-warning">
-                                    <i class="bi bi-pencil"></i>
-                                </a>
-                            <?php endif; ?>
-                                    <a href="#" class="btn btn-sm btn-info text-white" data-bs-toggle="modal"
-                                        data-bs-target="#imageModal"
-                                        data-image="<?= htmlspecialchars($product['fld_product_image'] ?? '') ?>"
-                                        data-product="<?= htmlspecialchars($product['fld_product_num']) ?> - <?= htmlspecialchars($product['fld_product_name']) ?>">
-                                        <i class="bi bi-image"></i>
-                                    </a>
-                            <?php if ($isAdmin): ?>
-                                <a href="<?= BASE_URL ?>productcontroller/delete/<?= $product['fld_product_num'] ?>"
-                                    class="btn btn-sm btn-danger text-white"
-                                    onclick="return confirm('Are you sure to delete?');">
-                                    <i class="bi bi-trash"></i>
-                                </a>
-                            <?php endif; ?>
+                                    <div class="d-flex align-items-center gap-2">
+
+                                        <?php if (!empty($product['fld_product_image'])): ?>
+
+                                            <img src="<?= BASE_URL ?>images/<?= rawurlencode(trim($product['fld_product_image'])) ?>"
+                                                alt="Product image" class="rounded border"
+                                                style="width:60px; height:60px; object-fit:contain;">
+
+                                        <?php endif; ?>
+
+                                            <span><?= htmlspecialchars($product['fld_product_name']) ?></span>
+
+                                    </div>
+                                </td>
+                                <td class="text-start">$<?php echo number_format((float) $product['fld_product_price'], 2); ?></td>
+                                <td class="text-start"><?php echo htmlspecialchars($product['fld_product_brand']); ?></td>
+                                <td class="text-start text--nowrap">
+                                    <?php if ($isAdmin): ?>
+                                        <a href="<?= BASE_URL; ?>productcontroller/edit/<?php echo htmlspecialchars($product['fld_product_num']); ?>" class="btn btn-sm btn-warning">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                    <?php endif; ?>
+                                        <a href="#" class="btn btn-sm btn-info text-white" data-bs-toggle="modal" data-bs-target="#imageModal" data-image="<?= htmlspecialchars(trim($product['fld_product_image'] ?? '')) ?>" data-product="<?= htmlspecialchars($product['fld_product_num']) ?> - <?= htmlspecialchars($product['fld_product_name']) ?>">
+                                            <i class="bi bi-image"></i>
+                                        </a>
+                                    <?php if ($isAdmin): ?>
+                                        <a href="<?= BASE_URL ?>productcontroller/delete/<?= $product['fld_product_num'] ?>"
+                                            class="btn btn-sm btn-danger text-white"
+                                            onclick="return confirm('Are you sure to delete?');">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    <?php endif; ?>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -308,5 +326,5 @@ ob_start();
 
 <?php
 $content = ob_get_clean();       // take the captured HTML and store it in $content
-require "views/layout.php";      // the layout prints $content inside the full page
+require_once 'layout.php';      // the layout prints $content inside the full page
 ?>

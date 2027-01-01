@@ -122,24 +122,24 @@ ob_start();
             <table id="customerTable" class="table table-striped table-hover" style="width:100%">
                 <thead class="table-dark">
                     <tr>
-                        <th>Customer ID</th>
-                        <th>Name</th>
-                        <th>Gender</th>
-                        <th>Phone</th>
-                        <th>Register Date</th>
-                        <th>Actions</th>
+                        <th class="text-start">Customer ID</th>
+                        <th class="text-start">Name</th>
+                        <th class="text-start">Gender</th>
+                        <th class="text-start">Phone</th>
+                        <th class="text-start">Register Date</th>
+                        <th class="text-start">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (!empty($customers)): ?>
                         <?php foreach ($customers as $customer): ?>
                             <tr>
-                                <td><?= htmlspecialchars($customer['fld_customer_num']) ?></td>
-                                <td><?= htmlspecialchars($customer['fld_customer_name']) ?></td>
-                                <td><?= htmlspecialchars($customer['fld_customer_gender']) ?></td>
-                                <td><?= htmlspecialchars($customer['fld_customer_phone']) ?></td>
-                                <td><?= htmlspecialchars($customer['fld_customer_register_date']) ?></td>
-                                <td>
+                                <td class="text-start"><?= htmlspecialchars($customer['fld_customer_num']) ?></td>
+                                <td class="text-start"><?= htmlspecialchars($customer['fld_customer_name']) ?></td>
+                                <td class="text-start"><?= htmlspecialchars($customer['fld_customer_gender']) ?></td>
+                                <td class="text-start"><?= htmlspecialchars($customer['fld_customer_phone']) ?></td>
+                                <td class="text-start"><?= htmlspecialchars($customer['fld_customer_register_date']) ?></td>
+                                <td class="text-start">
                                     <a
                                         href="<?= BASE_URL ?>/customercontroller/edit/<?= htmlspecialchars($customer['fld_customer_num']) ?>"
                                         class="btn btn-sm btn-warning">

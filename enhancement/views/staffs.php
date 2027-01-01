@@ -147,22 +147,22 @@ ob_start();
             <table id="staffTable" class="table table-striped table-hover" style="width:100%">
                 <thead class="table-dark">
                     <tr>
-                        <th>Staff ID</th>
-                        <th>Name</th>
-                        <th>Phone</th>
-                        <th>Email</th>
-                        <th>Actions</th>
+                        <th class="text-start">Staff ID</th>
+                        <th class="text-start">Name</th>
+                        <th class="text-start">Phone</th>
+                        <th class="text-start">Email</th>
+                        <th class="text-start">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (!empty($astaffs)): ?>
                         <?php foreach ($astaffs as $staff): ?>
                             <tr>
-                                <td><?= htmlspecialchars($staff['fld_staff_num']) ?></td>
-                                <td><?= htmlspecialchars($staff['fld_staff_name']) ?></td>
-                                <td><?= htmlspecialchars($staff['fld_staff_phone']) ?></td>
-                                <td><?= htmlspecialchars($staff['fld_staff_email']) ?></td>
-                                <td>
+                                <td class="text-start"><?= htmlspecialchars($staff['fld_staff_num']) ?></td>
+                                <td class="text-start"><?= htmlspecialchars($staff['fld_staff_name']) ?></td>
+                                <td class="text-start"><?= htmlspecialchars($staff['fld_staff_phone']) ?></td>
+                                <td class="text-start"><?= htmlspecialchars($staff['fld_staff_email']) ?></td>
+                                <td class="text-start">
                                     <a
                                         href="<?= BASE_URL ?>staffcontroller/edit/<?= htmlspecialchars($staff['fld_staff_num']) ?>"
                                         class="btn btn-sm btn-warning me-1"><i class="bi bi-pencil"></i></a>
