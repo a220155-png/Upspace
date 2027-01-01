@@ -1,0 +1,106 @@
+<?php
+
+class OrderDetailController extends Controller
+{
+    private $detailModel;
+    private $orderModel;
+    private $productModel;
+
+    public function __construct()
+    {
+        $this->detailModel = $this->model("orderdetailmodel");
+        $this->orderModel = $this->model("ordermodel");
+        $this->productModel = $this->model("productmodel");
+        if (session_status() === PHP_SESSION_NONE)
+            session_start();
+    }
+
+    // Set a one-shot flash message for the next page load
+    private function flash($message, $context = 'success')
+    {
+        $_SESSION['flash'] = [
+            'message' => $message,
+            'context' => $context
+        ];
+    }
+
+    public function index($orderNum = null)
+    {
+        if ($orderNum === null || $orderNum === '') {
+            exit;
+        }
+
+        $order = $this->orderModel->readById($orderNum);
+        if (!$order) {
+            exit;
+        }
+        $_SESSION['current_order_num'] = $orderNum;
+
+        // Pull and clear the flash message, if any
+        $flash = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+
+        $this->view("orderdetails", [
+            "order" => $order,
+            "orderDetails" => $this->detailModel->readByOrder($orderNum),
+            "products" => $this->productModel->readAll(),
+            "flash" => $flash
+        ]);
+    }
+
+    public function save()
+    {
+
+
+        $data = $_POST;
+        $this->detailModel->create($data);
+        $this->flash('Product added successfully.', 'success');
+        header("Location: " . BASE_URL . "orderdetailcontroller/index/" . $_POST['current_order_num']);
+        exit();
+    }
+
+    public function edit($id)
+    {
+        $detail = $this->detailModel->readById($id);
+        if (!$detail) {
+            exit;
+        }
+        $_SESSION['current_order_num'] = $detail['fld_order_num'];
+
+        $this->view("orderdetails", [
+            "order" => $this->orderModel->readById($detail['fld_order_num']),
+            "orderDetails" => $this->detailModel->readByOrder($detail['fld_order_num']),
+            "products" => $this->productModel->readAll(),
+            "adetail" => $detail
+        ]);
+    }
+
+    public function update()
+    {
+
+        $data = $_POST;
+        $this->detailModel->update($data);
+        $this->flash('Product updated successfully.', 'success');
+        $this->index($_SESSION['current_order_num']);
+        header("Location: " . BASE_URL . "orderdetailcontroller/index/" . $_POST['current_order_num']);
+        exit();
+    }
+
+    public function delete($id)
+    {
+
+        $detail = $this->detailModel->readById($id);
+        if (!$detail) {
+            exit;
+        }
+        $_SESSION['current_order_num'] = $detail['fld_order_num'];
+        $this->detailModel->delete($id);
+        $this->flash('Product deleted successfully.', 'danger');
+        header("Location: " . BASE_URL . "orderdetailcontroller/index/" . $detail['fld_order_num']);
+        exit;
+    }
+
+
+}
+
+?>
